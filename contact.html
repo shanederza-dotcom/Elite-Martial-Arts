@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Elite Martial Arts | Contact</title>
+  <style>
+    :root {
+      --bg: #0b0b0b;
+      --card: #151515;
+      --text: #f5f5f5;
+      --muted: #c9c9c9;
+      --accent: #d4af37;
+      --accent-dark: #b8921e;
+      --white: #ffffff;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+      --radius: 18px;
+      --max: 1200px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      width: min(92%, var(--max));
+      margin: 0 auto;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 14px 24px;
+      border-radius: 999px;
+      font-weight: 700;
+      transition: 0.3s ease;
+      border: 2px solid transparent;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #111;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-dark);
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      border-color: var(--white);
+      color: var(--white);
+    }
+
+    .btn-outline:hover {
+      background: var(--white);
+      color: #111;
+    }
+
+    .section-title {
+      font-size: clamp(28px, 4vw, 42px);
+      margin-bottom: 12px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .section-text {
+      max-width: 760px;
+      color: var(--muted);
+      margin-bottom: 36px;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 999;
+      background: rgba(11, 11, 11, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 80px;
+    }
+
+    .logo {
+      font-size: 1.4rem;
+      font-weight: 800;
+      letter-spacing: 1px;
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      align-items: center;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-weight: 600;
+      color: var(--white);
+      transition: 0.3s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--accent);
+    }
+
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: none;
+      color: var(--white);
+      font-size: 1.8rem;
+      cursor: pointer;
+    }
+
+    .page-hero {
+      min-height: 50vh;
+      display: grid;
+      align-items: center;
+      text-align: center;
+      background:
+        linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.72)),
+        url('images/contact-hero.jpg') center/cover no-repeat;
+    }
+
+    .page-hero-content {
+      padding: 90px 0;
+      max-width: 850px;
+      margin: 0 auto;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      color: var(--accent);
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+      font-size: 0.92rem;
+    }
+
+    .page-hero h1 {
+      font-size: clamp(34px, 6vw, 62px);
+      text-transform: uppercase;
+      line-height: 1.1;
+      margin-bottom: 18px;
+    }
+
+    .page-hero p {
+      color: #ededed;
+      font-size: 1.05rem;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .contact-section {
+      padding: 90px 0;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 30px;
+      align-items: start;
+    }
+
+    .contact-form-box,
+    .contact-info-box {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 30px;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .contact-form-box h2,
+    .contact-info-box h2 {
+      margin-bottom: 12px;
+      font-size: 1.8rem;
+    }
+
+    .contact-form-box p,
+    .contact-info-box p {
+      color: var(--muted);
+      margin-bottom: 22px;
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: #0f0f0f;
+      color: var(--white);
+      font-size: 1rem;
+      outline: none;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus {
+      border-color: var(--accent);
+    }
+
+    .form-group textarea {
+      min-height: 140px;
+      resize: vertical;
+    }
+
+    .contact-info-list {
+      display: grid;
+      gap: 18px;
+    }
+
+    .info-item {
+      background: #101010;
+      border-left: 4px solid var(--accent);
+      padding: 18px;
+      border-radius: 12px;
+    }
+
+    .info-item h3 {
+      margin-bottom: 8px;
+      font-size: 1.05rem;
+    }
+
+    .info-item p,
+    .info-item a {
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
+
+    .map-section {
+      padding: 0 0 90px;
+    }
+
+    .map-box {
+      background: var(--card);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .map-placeholder {
+      min-height: 320px;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      padding: 30px;
+      background:
+        linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.55)),
+        url('images/contact-map.jpg') center/cover no-repeat;
+    }
+
+    .map-placeholder h3 {
+      font-size: 2rem;
+      margin-bottom: 10px;
+    }
+
+    .map-placeholder p {
+      color: #efefef;
+      max-width: 600px;
+    }
+
+    .faq {
+      padding: 90px 0;
+      background: #101010;
+    }
+
+    .faq-list {
+      display: grid;
+      gap: 18px;
+    }
+
+    .faq-item {
+      background: var(--card);
+      padding: 24px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .faq-item h3 {
+      margin-bottom: 10px;
+      color: var(--accent);
+      font-size: 1.1rem;
+    }
+
+    .faq-item p {
+      color: var(--muted);
+    }
+
+    .cta {
+      padding: 90px 0;
+      text-align: center;
+      background:
+        linear-gradient(rgba(0,0,0,0.66), rgba(0,0,0,0.66)),
+        url('images/contact-cta.jpg') center/cover no-repeat;
+    }
+
+    .cta h2 {
+      font-size: clamp(28px, 4vw, 46px);
+      margin-bottom: 15px;
+      text-transform: uppercase;
+    }
+
+    .cta p {
+      color: #ededed;
+      max-width: 700px;
+      margin: 0 auto 28px;
+    }
+
+    footer {
+      background: #080808;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      padding: 25px 0;
+      text-align: center;
+    }
+
+    footer p {
+      color: #bdbdbd;
+      font-size: 0.95rem;
+    }
+
+    @media (max-width: 992px) {
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .menu-toggle {
+        display: block;
+      }
+
+      .nav-links {
+        position: absolute;
+        top: 80px;
+        right: 4%;
+        width: 92%;
+        background: #121212;
+        flex-direction: column;
+        padding: 20px;
+        border-radius: 16px;
+        display: none;
+        box-shadow: var(--shadow);
+      }
+
+      .nav-links.show {
+        display: flex;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container navbar">
+      <a href="index.html" class="logo">Elite Martial Arts</a>
+
+      <button class="menu-toggle" id="menuToggle">☰</button>
+
+      <nav>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="membership.html">Membership</a></li>
+          <li><a href="timetable.html">Time Table</a></li>
+          <li><a href="contact.html" class="active">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container page-hero-content">
+        <span class="eyebrow">Get In Touch</span>
+        <h1>Contact Elite Martial Arts</h1>
+        <p>
+          Have a question about classes, membership, trial sessions, or training schedules?
+          Contact us today and our team will be happy to help.
+        </p>
+      </div>
+    </section>
+
+    <section class="contact-section">
+      <div class="container">
+        <h2 class="section-title">Send Us a Message</h2>
+        <p class="section-text">
+          This page gives users a quick and easy way to contact the academy for enquiries, membership information,
+          trial classes, and timetable details.
+        </p>
+
+        <div class="contact-grid">
+          <div class="contact-form-box">
+            <h2>Contact Form</h2>
+            <p>Fill in the form below and we will get back to you as soon as possible.</p>
+
+            <form action="#" method="post">
+              <div class="form-group">
+                <label for="fullname">Full Name</label>
+                <input type="text" id="fullname" name="fullname" placeholder="Enter your full name" required>
+              </div>
+
+              <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" name="email" placeholder="Enter your email address" required>
+              </div>
+
+              <div class="form-group">
+                <label for="phone">Phone Number</label>
+                <input type="tel" id="phone" name="phone" placeholder="Enter your phone number">
+              </div>
+
+              <div class="form-group">
+                <label for="subject">Subject</label>
+                <select id="subject" name="subject" required>
+                  <option value="">Select a subject</option>
+                  <option value="membership">Membership Enquiry</option>
+                  <option value="trial">Trial Class</option>
+                  <option value="timetable">Time Table Question</option>
+                  <option value="general">General Enquiry</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="message">Message</label>
+                <textarea id="message" name="message" placeholder="Write your message here..." required></textarea>
+              </div>
+
+              <button type="submit" class="btn btn-primary">Send Message</button>
+            </form>
+          </div>
+
+          <div class="contact-info-box">
+            <h2>Contact Information</h2>
+            <p>You can also contact us directly using the details below.</p>
+
+            <div class="contact-info-list">
+              <div class="info-item">
+                <h3>Address</h3>
+                <p>123 Martial Arts Street, London, United Kingdom</p>
+              </div>
+
+              <div class="info-item">
+                <h3>Phone</h3>
+                <p><a href="tel:+441234567890">+44 1234 567890</a></p>
+              </div>
+
+              <div class="info-item">
+                <h3>Email</h3>
+                <p><a href="mailto:info@elitemartialarts.com">info@elitemartialarts.com</a></p>
+              </div>
+
+              <div class="info-item">
+                <h3>Opening Hours</h3>
+                <p>Monday - Friday: 6:00 PM - 9:00 PM</p>
+                <p>Saturday: 9:00 AM - 4:00 PM</p>
+                <p>Sunday: Closed</p>
+              </div>
+
+              <div class="info-item">
+                <h3>Social Media</h3>
+                <p><a href="#">Facebook</a> | <a href="#">Instagram</a> | <a href="#">YouTube</a></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="map-section">
+      <div class="container">
+        <div class="map-box">
+          <div class="map-placeholder">
+            <div>
+              <h3>Find Us Easily</h3>
+              <p>
+                You can replace this section with an embedded Google Map later to show the exact academy location.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="faq">
+      <div class="container">
+        <h2 class="section-title">Frequently Asked Questions</h2>
+        <p class="section-text">
+          These quick answers help visitors understand how they can get started before contacting the academy.
+        </p>
+
+        <div class="faq-list">
+          <div class="faq-item">
+            <h3>Can I visit before joining?</h3>
+            <p>Yes, you can contact us to arrange a visit or trial class before choosing a membership plan.</p>
+          </div>
+
+          <div class="faq-item">
+            <h3>How long does it take to receive a reply?</h3>
+            <p>We aim to respond to all messages as quickly as possible, usually within 24 to 48 hours.</p>
+          </div>
+
+          <div class="faq-item">
+            <h3>Do you offer beginner classes?</h3>
+            <p>Yes, our academy welcomes beginners and provides structured support for new students.</p>
+          </div>
+
+          <div class="faq-item">
+            <h3>Can parents ask about classes for children?</h3>
+            <p>Yes, parents can use the contact form to ask about junior classes, schedules, and membership options.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta">
+      <div class="container">
+        <h2>Start Your Martial Arts Journey</h2>
+        <p>
+          Contact us today to learn more about our classes, membership plans, and beginner-friendly training environment.
+        </p>
+        <a href="membership.html" class="btn btn-primary">View Membership</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>© 2026 Elite Martial Arts. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+
+    menuToggle.addEventListener('click', () => {
+      navLinks.classList.toggle('show');
+    });
+  </script>
+</body>
+</html>

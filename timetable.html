@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Elite Martial Arts | Time Table</title>
+  <style>
+    :root {
+      --bg: #0b0b0b;
+      --card: #151515;
+      --text: #f5f5f5;
+      --muted: #c9c9c9;
+      --accent: #d4af37;
+      --accent-dark: #b8921e;
+      --white: #ffffff;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+      --radius: 18px;
+      --max: 1200px;
+      --border: rgba(255,255,255,0.08);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      width: min(92%, var(--max));
+      margin: 0 auto;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 14px 24px;
+      border-radius: 999px;
+      font-weight: 700;
+      transition: 0.3s ease;
+      border: 2px solid transparent;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #111;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-dark);
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      border-color: var(--white);
+      color: var(--white);
+    }
+
+    .btn-outline:hover {
+      background: var(--white);
+      color: #111;
+    }
+
+    .section-title {
+      font-size: clamp(28px, 4vw, 42px);
+      margin-bottom: 12px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .section-text {
+      max-width: 780px;
+      color: var(--muted);
+      margin-bottom: 36px;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 999;
+      background: rgba(11, 11, 11, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 80px;
+    }
+
+    .logo {
+      font-size: 1.4rem;
+      font-weight: 800;
+      letter-spacing: 1px;
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      align-items: center;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-weight: 600;
+      color: var(--white);
+      transition: 0.3s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--accent);
+    }
+
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: none;
+      color: var(--white);
+      font-size: 1.8rem;
+      cursor: pointer;
+    }
+
+    .page-hero {
+      min-height: 50vh;
+      display: grid;
+      align-items: center;
+      text-align: center;
+      background:
+        linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.72)),
+        url('images/timetable-hero.jpg') center/cover no-repeat;
+    }
+
+    .page-hero-content {
+      padding: 90px 0;
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      color: var(--accent);
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+      font-size: 0.92rem;
+    }
+
+    .page-hero h1 {
+      font-size: clamp(34px, 6vw, 62px);
+      text-transform: uppercase;
+      line-height: 1.1;
+      margin-bottom: 18px;
+    }
+
+    .page-hero p {
+      color: #ededed;
+      font-size: 1.05rem;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .schedule-section {
+      padding: 90px 0;
+    }
+
+    .table-wrapper {
+      overflow-x: auto;
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 900px;
+    }
+
+    thead {
+      background: #111111;
+    }
+
+    thead th {
+      color: var(--accent);
+      font-size: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    th, td {
+      padding: 18px 16px;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+    }
+
+    th:last-child,
+    td:last-child {
+      border-right: none;
+    }
+
+    tbody tr:hover {
+      background: rgba(255,255,255,0.03);
+    }
+
+    .time-col {
+      font-weight: 700;
+      color: var(--white);
+      background: #101010;
+      white-space: nowrap;
+    }
+
+    .class-box {
+      border-radius: 12px;
+      padding: 12px 10px;
+      font-size: 0.95rem;
+      line-height: 1.4;
+      font-weight: 600;
+      min-height: 74px;
+      display: grid;
+      place-items: center;
+    }
+
+    .beginner {
+      background: rgba(212, 175, 55, 0.14);
+      color: #f6df8c;
+      border: 1px solid rgba(212, 175, 55, 0.35);
+    }
+
+    .judo {
+      background: rgba(70, 130, 180, 0.18);
+      color: #a8d5ff;
+      border: 1px solid rgba(70, 130, 180, 0.35);
+    }
+
+    .jiujitsu {
+      background: rgba(46, 204, 113, 0.16);
+      color: #9cf0bf;
+      border: 1px solid rgba(46, 204, 113, 0.35);
+    }
+
+    .muaythai {
+      background: rgba(231, 76, 60, 0.16);
+      color: #ffb3aa;
+      border: 1px solid rgba(231, 76, 60, 0.35);
+    }
+
+    .kids {
+      background: rgba(155, 89, 182, 0.16);
+      color: #dfb5ff;
+      border: 1px solid rgba(155, 89, 182, 0.35);
+    }
+
+    .fitness {
+      background: rgba(241, 196, 15, 0.14);
+      color: #ffe791;
+      border: 1px solid rgba(241, 196, 15, 0.35);
+    }
+
+    .closed {
+      color: #777;
+      font-style: italic;
+    }
+
+    .legend-section {
+      padding: 0 0 90px;
+    }
+
+    .legend-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .legend-item {
+      background: var(--card);
+      padding: 18px;
+      border-radius: 14px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .legend-color {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      flex-shrink: 0;
+    }
+
+    .info-section {
+      padding: 0 0 90px;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .info-card {
+      background: var(--card);
+      padding: 26px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border-left: 4px solid var(--accent);
+    }
+
+    .info-card h3 {
+      margin-bottom: 10px;
+      font-size: 1.15rem;
+    }
+
+    .info-card p {
+      color: var(--muted);
+    }
+
+    .cta {
+      padding: 90px 0;
+      text-align: center;
+      background:
+        linear-gradient(rgba(0,0,0,0.66), rgba(0,0,0,0.66)),
+        url('images/timetable-cta.jpg') center/cover no-repeat;
+    }
+
+    .cta h2 {
+      font-size: clamp(28px, 4vw, 46px);
+      margin-bottom: 15px;
+      text-transform: uppercase;
+    }
+
+    .cta p {
+      color: #ededed;
+      max-width: 700px;
+      margin: 0 auto 28px;
+    }
+
+    footer {
+      background: #080808;
+      border-top: 1px solid var(--border);
+      padding: 25px 0;
+      text-align: center;
+    }
+
+    footer p {
+      color: #bdbdbd;
+      font-size: 0.95rem;
+    }
+
+    @media (max-width: 992px) {
+      .legend-grid,
+      .info-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .menu-toggle {
+        display: block;
+      }
+
+      .nav-links {
+        position: absolute;
+        top: 80px;
+        right: 4%;
+        width: 92%;
+        background: #121212;
+        flex-direction: column;
+        padding: 20px;
+        border-radius: 16px;
+        display: none;
+        box-shadow: var(--shadow);
+      }
+
+      .nav-links.show {
+        display: flex;
+      }
+
+      .legend-grid,
+      .info-grid {
+        grid-template-columns: 1fr;
+      }
+
+      th, td {
+        padding: 14px 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container navbar">
+      <a href="index.html" class="logo">Elite Martial Arts</a>
+
+      <button class="menu-toggle" id="menuToggle">☰</button>
+
+      <nav>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="membership.html">Membership</a></li>
+          <li><a href="timetable.html" class="active">Time Table</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container page-hero-content">
+        <span class="eyebrow">Weekly Training Schedule</span>
+        <h1>Find the Right Class at the Right Time</h1>
+        <p>
+          Our timetable helps students plan their weekly training easily. View available classes,
+          training times, and suitable sessions for different age groups and skill levels.
+        </p>
+      </div>
+    </section>
+
+    <section class="schedule-section">
+      <div class="container">
+        <h2 class="section-title">Class Time Table</h2>
+        <p class="section-text">
+          This page allows visitors to see class schedules clearly before choosing a membership
+          plan or contacting the academy. You can change the class names and times later according
+          to your own assignment needs.
+        </p>
+
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Time</th>
+                <th>Monday</th>
+                <th>Tuesday</th>
+                <th>Wednesday</th>
+                <th>Thursday</th>
+                <th>Friday</th>
+                <th>Saturday</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="time-col">5:00 PM - 6:00 PM</td>
+                <td><div class="class-box kids">Kids Martial Arts</div></td>
+                <td><div class="class-box beginner">Beginner Judo</div></td>
+                <td><div class="class-box kids">Kids Martial Arts</div></td>
+                <td><div class="class-box beginner">Beginner Jiu-Jitsu</div></td>
+                <td><div class="class-box kids">Kids Self-Defence</div></td>
+                <td><div class="class-box fitness">Fitness & Conditioning</div></td>
+              </tr>
+              <tr>
+                <td class="time-col">6:00 PM - 7:00 PM</td>
+                <td><div class="class-box judo">Judo</div></td>
+                <td><div class="class-box jiujitsu">Jiu-Jitsu</div></td>
+                <td><div class="class-box judo">Judo</div></td>
+                <td><div class="class-box jiujitsu">Jiu-Jitsu</div></td>
+                <td><div class="class-box muaythai">Muay Thai</div></td>
+                <td><div class="class-box judo">Judo</div></td>
+              </tr>
+              <tr>
+                <td class="time-col">7:00 PM - 8:00 PM</td>
+                <td><div class="class-box muaythai">Muay Thai</div></td>
+                <td><div class="class-box fitness">Strength Training</div></td>
+                <td><div class="class-box muaythai">Muay Thai</div></td>
+                <td><div class="class-box fitness">Core Fitness</div></td>
+                <td><div class="class-box jiujitsu">Advanced Jiu-Jitsu</div></td>
+                <td><div class="class-box muaythai">Muay Thai</div></td>
+              </tr>
+              <tr>
+                <td class="time-col">8:00 PM - 9:00 PM</td>
+                <td><div class="class-box jiujitsu">Advanced Jiu-Jitsu</div></td>
+                <td><div class="class-box muaythai">Advanced Muay Thai</div></td>
+                <td><div class="class-box jiujitsu">Ground Techniques</div></td>
+                <td><div class="class-box muaythai">Sparring Session</div></td>
+                <td><div class="class-box fitness">Open Fitness Session</div></td>
+                <td class="closed">No Evening Class</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="legend-section">
+      <div class="container">
+        <h2 class="section-title">Class Guide</h2>
+        <p class="section-text">
+          The colour guide makes the timetable easier to read and helps users quickly identify the type of class.
+        </p>
+
+        <div class="legend-grid">
+          <div class="legend-item">
+            <span class="legend-color beginner"></span>
+            <div>
+              <strong>Beginner Classes</strong>
+              <p>Suitable for new students starting their martial arts journey.</p>
+            </div>
+          </div>
+
+          <div class="legend-item">
+            <span class="legend-color judo"></span>
+            <div>
+              <strong>Judo Classes</strong>
+              <p>Focused on throws, balance, and grappling techniques.</p>
+            </div>
+          </div>
+
+          <div class="legend-item">
+            <span class="legend-color jiujitsu"></span>
+            <div>
+              <strong>Jiu-Jitsu Classes</strong>
+              <p>Ground control, submissions, and self-defence techniques.</p>
+            </div>
+          </div>
+
+          <div class="legend-item">
+            <span class="legend-color muaythai"></span>
+            <div>
+              <strong>Muay Thai Classes</strong>
+              <p>Striking, endurance, pad work, and fight conditioning.</p>
+            </div>
+          </div>
+
+          <div class="legend-item">
+            <span class="legend-color kids"></span>
+            <div>
+              <strong>Kids Classes</strong>
+              <p>Structured sessions designed for younger students.</p>
+            </div>
+          </div>
+
+          <div class="legend-item">
+            <span class="legend-color fitness"></span>
+            <div>
+              <strong>Fitness Classes</strong>
+              <p>Strength, cardio, mobility, and conditioning sessions.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="info-section">
+      <div class="container">
+        <h2 class="section-title">Important Information</h2>
+        <p class="section-text">
+          This section provides useful timetable notes so visitors understand how the schedule works.
+        </p>
+
+        <div class="info-grid">
+          <div class="info-card">
+            <h3>Arrive Early</h3>
+            <p>Students should arrive at least 10 to 15 minutes before class starts to prepare and warm up properly.</p>
+          </div>
+
+          <div class="info-card">
+            <h3>Suitable Classes</h3>
+            <p>Beginners should start with beginner sessions before joining advanced training classes.</p>
+          </div>
+
+          <div class="info-card">
+            <h3>Schedule Updates</h3>
+            <p>Class times may change during holidays or special events, so students should contact the academy for updates.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta">
+      <div class="container">
+        <h2>Ready to Join a Class?</h2>
+        <p>
+          Explore our membership options or contact us to book a trial session and start training
+          with Elite Martial Arts.
+        </p>
+        <a href="membership.html" class="btn btn-primary">View Membership</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>© 2026 Elite Martial Arts. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+
+    menuToggle.addEventListener('click', () => {
+      navLinks.classList.toggle('show');
+    });
+  </script>
+</body>
+</html>

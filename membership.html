@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Elite Martial Arts | Membership</title>
+  <style>
+    :root {
+      --bg: #0b0b0b;
+      --card: #151515;
+      --soft: #1f1f1f;
+      --text: #f5f5f5;
+      --muted: #c9c9c9;
+      --accent: #d4af37;
+      --accent-dark: #b8921e;
+      --white: #ffffff;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+      --radius: 18px;
+      --max: 1200px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    .container {
+      width: min(92%, var(--max));
+      margin: 0 auto;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 14px 24px;
+      border-radius: 999px;
+      font-weight: 700;
+      transition: 0.3s ease;
+      border: 2px solid transparent;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #111;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-dark);
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      border-color: var(--white);
+      color: var(--white);
+    }
+
+    .btn-outline:hover {
+      background: var(--white);
+      color: #111;
+    }
+
+    .section-title {
+      font-size: clamp(28px, 4vw, 42px);
+      margin-bottom: 12px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .section-text {
+      max-width: 760px;
+      color: var(--muted);
+      margin-bottom: 36px;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 999;
+      background: rgba(11, 11, 11, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 80px;
+    }
+
+    .logo {
+      font-size: 1.4rem;
+      font-weight: 800;
+      letter-spacing: 1px;
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .nav-links a {
+      font-weight: 600;
+      color: var(--white);
+      transition: 0.3s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--accent);
+    }
+
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: none;
+      color: var(--white);
+      font-size: 1.8rem;
+      cursor: pointer;
+    }
+
+    .page-hero {
+      min-height: 55vh;
+      display: grid;
+      align-items: center;
+      text-align: center;
+      background:
+        linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.72)),
+        url('images/membership-hero.jpg') center/cover no-repeat;
+    }
+
+    .page-hero-content {
+      padding: 90px 0;
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      color: var(--accent);
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+      font-size: 0.92rem;
+    }
+
+    .page-hero h1 {
+      font-size: clamp(34px, 6vw, 62px);
+      text-transform: uppercase;
+      line-height: 1.1;
+      margin-bottom: 18px;
+    }
+
+    .page-hero p {
+      color: #ededed;
+      font-size: 1.05rem;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .membership-intro {
+      padding: 90px 0;
+    }
+
+    .intro-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .intro-text p {
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    .intro-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .plans {
+      padding: 90px 0;
+      background: #101010;
+    }
+
+    .plan-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .plan-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 32px 26px;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(255,255,255,0.06);
+      position: relative;
+    }
+
+    .plan-card.featured {
+      border: 2px solid var(--accent);
+      transform: scale(1.02);
+    }
+
+    .badge {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      background: var(--accent);
+      color: #111;
+      font-size: 0.8rem;
+      font-weight: 800;
+      padding: 6px 10px;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+
+    .plan-card h3 {
+      font-size: 1.5rem;
+      margin-bottom: 12px;
+    }
+
+    .price {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--accent);
+      margin-bottom: 18px;
+    }
+
+    .price span {
+      font-size: 0.95rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .plan-card ul {
+      list-style: disc;
+      padding-left: 20px;
+      color: var(--muted);
+      margin-bottom: 24px;
+    }
+
+    .plan-card li {
+      margin-bottom: 10px;
+    }
+
+    .benefits {
+      padding: 90px 0;
+    }
+
+    .benefit-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .benefit-card {
+      background: var(--card);
+      padding: 26px;
+      border-radius: var(--radius);
+      border-left: 4px solid var(--accent);
+      box-shadow: var(--shadow);
+    }
+
+    .benefit-card h3 {
+      margin-bottom: 10px;
+      font-size: 1.15rem;
+    }
+
+    .benefit-card p {
+      color: var(--muted);
+    }
+
+    .program-access {
+      padding: 90px 0;
+      background: #101010;
+    }
+
+    .access-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .access-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .access-card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+    }
+
+    .access-content {
+      padding: 22px;
+    }
+
+    .access-content h3 {
+      margin-bottom: 10px;
+    }
+
+    .access-content p {
+      color: var(--muted);
+    }
+
+    .faq {
+      padding: 90px 0;
+    }
+
+    .faq-list {
+      display: grid;
+      gap: 18px;
+    }
+
+    .faq-item {
+      background: var(--card);
+      padding: 24px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .faq-item h3 {
+      margin-bottom: 10px;
+      color: var(--accent);
+      font-size: 1.1rem;
+    }
+
+    .faq-item p {
+      color: var(--muted);
+    }
+
+    .cta {
+      padding: 90px 0;
+      text-align: center;
+      background:
+        linear-gradient(rgba(0,0,0,0.66), rgba(0,0,0,0.66)),
+        url('images/membership-cta.jpg') center/cover no-repeat;
+    }
+
+    .cta h2 {
+      font-size: clamp(28px, 4vw, 46px);
+      margin-bottom: 15px;
+      text-transform: uppercase;
+    }
+
+    .cta p {
+      color: #ededed;
+      max-width: 700px;
+      margin: 0 auto 28px;
+    }
+
+    footer {
+      background: #080808;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      padding: 25px 0;
+      text-align: center;
+    }
+
+    footer p {
+      color: #bdbdbd;
+      font-size: 0.95rem;
+    }
+
+    @media (max-width: 992px) {
+      .intro-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .plan-grid,
+      .access-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .benefit-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .menu-toggle {
+        display: block;
+      }
+
+      .nav-links {
+        position: absolute;
+        top: 80px;
+        right: 4%;
+        width: 92%;
+        background: #121212;
+        flex-direction: column;
+        padding: 20px;
+        border-radius: 16px;
+        display: none;
+        box-shadow: var(--shadow);
+      }
+
+      .nav-links.show {
+        display: flex;
+      }
+
+      .plan-grid,
+      .benefit-grid,
+      .access-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .plan-card.featured {
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container navbar">
+      <a href="index.html" class="logo">Elite Martial Arts</a>
+
+      <button class="menu-toggle" id="menuToggle">☰</button>
+
+      <nav>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="membership.html" class="active">Membership</a></li>
+          <li><a href="timetable.html">Time Table</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container page-hero-content">
+        <span class="eyebrow">Membership Plans</span>
+        <h1>Choose the Right Plan for Your Training Goals</h1>
+        <p>
+          Our membership options are designed for beginners, regular students, and committed martial artists.
+          Select a plan that fits your schedule, goals, and training level.
+        </p>
+      </div>
+    </section>
+
+    <section class="membership-intro">
+      <div class="container intro-grid">
+        <div class="intro-text">
+          <h2 class="section-title">Flexible Membership for Every Student</h2>
+          <p>
+            At Elite Martial Arts, we offer simple and flexible membership packages to make training accessible
+            for everyone. Whether you want to attend one class per week or train several times, there is a
+            package that suits your needs.
+          </p>
+          <p>
+            Every membership includes access to professional coaching, a supportive training environment,
+            and the opportunity to improve fitness, discipline, confidence, and self-defence skills.
+          </p>
+          <p>
+            New members can also contact us to arrange a trial session before choosing a full package.
+          </p>
+          <a href="contact.html" class="btn btn-primary">Book a Trial Class</a>
+        </div>
+        <div class="intro-image">
+          <img src="images/membership-intro.jpg" alt="Martial arts members training together" />
+        </div>
+      </div>
+    </section>
+
+    <section class="plans">
+      <div class="container">
+        <h2 class="section-title">Membership Packages</h2>
+        <p class="section-text">
+          This section allows users to compare different plans easily and choose the option that best matches
+          their training commitment and budget.
+        </p>
+
+        <div class="plan-grid">
+          <article class="plan-card">
+            <h3>Basic Plan</h3>
+            <div class="price">£25 <span>/ month</span></div>
+            <ul>
+              <li>1 class per week</li>
+              <li>Beginner friendly sessions</li>
+              <li>Access to standard training areas</li>
+              <li>Suitable for casual learners</li>
+            </ul>
+            <a href="contact.html" class="btn btn-outline">Choose Plan</a>
+          </article>
+
+          <article class="plan-card featured">
+            <span class="badge">Popular</span>
+            <h3>Standard Plan</h3>
+            <div class="price">£45 <span>/ month</span></div>
+            <ul>
+              <li>3 classes per week</li>
+              <li>Access to multiple martial arts sessions</li>
+              <li>Improved fitness and skill development</li>
+              <li>Best for regular students</li>
+            </ul>
+            <a href="contact.html" class="btn btn-primary">Choose Plan</a>
+          </article>
+
+          <article class="plan-card">
+            <h3>Premium Plan</h3>
+            <div class="price">£65 <span>/ month</span></div>
+            <ul>
+              <li>Unlimited weekly classes</li>
+              <li>Priority access to special workshops</li>
+              <li>Advanced coaching support</li>
+              <li>Ideal for committed members</li>
+            </ul>
+            <a href="contact.html" class="btn btn-outline">Choose Plan</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="benefits">
+      <div class="container">
+        <h2 class="section-title">Membership Benefits</h2>
+        <p class="section-text">
+          A good membership page should clearly explain the value users receive from joining the academy.
+        </p>
+
+        <div class="benefit-grid">
+          <div class="benefit-card">
+            <h3>Professional Coaching</h3>
+            <p>All members train under qualified instructors who focus on safe, structured, and effective learning.</p>
+          </div>
+          <div class="benefit-card">
+            <h3>Supportive Environment</h3>
+            <p>Members join a welcoming community that encourages discipline, motivation, and personal growth.</p>
+          </div>
+          <div class="benefit-card">
+            <h3>Skill Development</h3>
+            <p>Training improves technique, balance, confidence, endurance, coordination, and self-defence ability.</p>
+          </div>
+          <div class="benefit-card">
+            <h3>Flexible Access</h3>
+            <p>Different plans allow users to train according to their schedule, budget, and personal goals.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="program-access">
+      <div class="container">
+        <h2 class="section-title">Programs Included</h2>
+        <p class="section-text">
+          Members can access a range of martial arts disciplines depending on their selected package and class schedule.
+        </p>
+
+        <div class="access-grid">
+          <article class="access-card">
+            <img src="images/membership-judo.jpg" alt="Judo training" />
+            <div class="access-content">
+              <h3>Judo Classes</h3>
+              <p>Develop throws, balance, movement control, and practical grappling skills in guided sessions.</p>
+            </div>
+          </article>
+
+          <article class="access-card">
+            <img src="images/membership-jiujitsu.jpg" alt="Jiu-Jitsu training" />
+            <div class="access-content">
+              <h3>Jiu-Jitsu Classes</h3>
+              <p>Learn submissions, positional control, escapes, and technical ground-based self-defence methods.</p>
+            </div>
+          </article>
+
+          <article class="access-card">
+            <img src="images/membership-muaythai.jpg" alt="Muay Thai training" />
+            <div class="access-content">
+              <h3>Muay Thai Classes</h3>
+              <p>Build striking power, endurance, timing, and confidence through technical and fitness-focused training.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="faq">
+      <div class="container">
+        <h2 class="section-title">Frequently Asked Questions</h2>
+        <p class="section-text">
+          These quick answers help users understand how membership works before they make contact.
+        </p>
+
+        <div class="faq-list">
+          <div class="faq-item">
+            <h3>Do I need experience before joining?</h3>
+            <p>No. Beginners are welcome, and instructors provide step-by-step guidance during classes.</p>
+          </div>
+          <div class="faq-item">
+            <h3>Can I attend a trial session first?</h3>
+            <p>Yes. New students can contact the academy to arrange a trial class before choosing a full membership.</p>
+          </div>
+          <div class="faq-item">
+            <h3>What should I bring to class?</h3>
+            <p>Comfortable training clothes, water, and a positive attitude. Specific equipment can be discussed with the academy.</p>
+          </div>
+          <div class="faq-item">
+            <h3>Can I upgrade my plan later?</h3>
+            <p>Yes. Members can contact the academy to move to a higher plan if they want more weekly access.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta">
+      <div class="container">
+        <h2>Join Elite Martial Arts Today</h2>
+        <p>
+          Start your journey with a membership plan that supports your goals. Build confidence, improve fitness,
+          and train in a disciplined and motivating environment.
+        </p>
+        <a href="contact.html" class="btn btn-primary">Get Started</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>© 2026 Elite Martial Arts. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+
+    menuToggle.addEventListener('click', () => {
+      navLinks.classList.toggle('show');
+    });
+  </script>
+</body>
+</html>

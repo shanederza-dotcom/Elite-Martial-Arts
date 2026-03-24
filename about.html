@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Elite Martial Arts | About</title>
+  <style>
+    :root {
+      --bg: #0b0b0b;
+      --card: #151515;
+      --soft: #1f1f1f;
+      --text: #f5f5f5;
+      --muted: #c9c9c9;
+      --accent: #d4af37;
+      --accent-dark: #b8921e;
+      --white: #ffffff;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+      --radius: 18px;
+      --max: 1200px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    .container {
+      width: min(92%, var(--max));
+      margin: 0 auto;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 14px 24px;
+      border-radius: 999px;
+      font-weight: 700;
+      transition: 0.3s ease;
+      border: 2px solid transparent;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #111;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-dark);
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      border-color: var(--white);
+      color: var(--white);
+    }
+
+    .btn-outline:hover {
+      background: var(--white);
+      color: #111;
+    }
+
+    .section-title {
+      font-size: clamp(28px, 4vw, 42px);
+      margin-bottom: 12px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .section-text {
+      max-width: 750px;
+      color: var(--muted);
+      margin-bottom: 36px;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 999;
+      background: rgba(11, 11, 11, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 80px;
+    }
+
+    .logo {
+      font-size: 1.4rem;
+      font-weight: 800;
+      letter-spacing: 1px;
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .nav-links a {
+      font-weight: 600;
+      color: var(--white);
+      transition: 0.3s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--accent);
+    }
+
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: none;
+      color: var(--white);
+      font-size: 1.8rem;
+      cursor: pointer;
+    }
+
+    .page-hero {
+      min-height: 55vh;
+      display: grid;
+      align-items: center;
+      background:
+        linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.72)),
+        url('images/about-hero.jpg') center/cover no-repeat;
+      text-align: center;
+    }
+
+    .page-hero-content {
+      padding: 90px 0;
+      max-width: 850px;
+      margin: 0 auto;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      color: var(--accent);
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+      font-size: 0.92rem;
+    }
+
+    .page-hero h1 {
+      font-size: clamp(34px, 6vw, 62px);
+      text-transform: uppercase;
+      line-height: 1.1;
+      margin-bottom: 18px;
+    }
+
+    .page-hero p {
+      color: #ededed;
+      font-size: 1.05rem;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .story {
+      padding: 90px 0;
+    }
+
+    .story-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .story-image img {
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .story-text p {
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    .mission {
+      padding: 90px 0;
+      background: #101010;
+    }
+
+    .mission-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .mission-card {
+      background: var(--card);
+      padding: 28px 24px;
+      border-radius: var(--radius);
+      border-top: 4px solid var(--accent);
+      box-shadow: var(--shadow);
+    }
+
+    .mission-card h3 {
+      margin-bottom: 12px;
+      font-size: 1.2rem;
+    }
+
+    .mission-card p {
+      color: var(--muted);
+    }
+
+    .trainers {
+      padding: 90px 0;
+    }
+
+    .trainer-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .trainer-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .trainer-card img {
+      width: 100%;
+      height: 280px;
+      object-fit: cover;
+    }
+
+    .trainer-content {
+      padding: 24px;
+    }
+
+    .trainer-content h3 {
+      margin-bottom: 8px;
+    }
+
+    .trainer-role {
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .trainer-content p {
+      color: var(--muted);
+    }
+
+    .values {
+      padding: 90px 0;
+      background: #101010;
+    }
+
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .value-card {
+      background: var(--card);
+      padding: 26px;
+      border-radius: var(--radius);
+      border-left: 4px solid var(--accent);
+      box-shadow: var(--shadow);
+    }
+
+    .value-card h3 {
+      margin-bottom: 10px;
+      font-size: 1.15rem;
+    }
+
+    .value-card p {
+      color: var(--muted);
+    }
+
+    .facility {
+      padding: 90px 0;
+    }
+
+    .facility-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .facility-text p {
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    .facility-text ul {
+      list-style: disc;
+      padding-left: 22px;
+      color: var(--muted);
+    }
+
+    .facility-text li {
+      margin-bottom: 10px;
+    }
+
+    .facility-image img {
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .cta {
+      padding: 90px 0;
+      text-align: center;
+      background:
+        linear-gradient(rgba(0,0,0,0.66), rgba(0,0,0,0.66)),
+        url('images/team-training.jpg') center/cover no-repeat;
+    }
+
+    .cta h2 {
+      font-size: clamp(28px, 4vw, 46px);
+      margin-bottom: 15px;
+      text-transform: uppercase;
+    }
+
+    .cta p {
+      color: #ededed;
+      max-width: 700px;
+      margin: 0 auto 28px;
+    }
+
+    footer {
+      background: #080808;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      padding: 25px 0;
+      text-align: center;
+    }
+
+    footer p {
+      color: #bdbdbd;
+      font-size: 0.95rem;
+    }
+
+    @media (max-width: 992px) {
+      .story-grid,
+      .facility-grid,
+      .values-grid,
+      .mission-grid,
+      .trainer-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .story-grid,
+      .facility-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .menu-toggle {
+        display: block;
+      }
+
+      .nav-links {
+        position: absolute;
+        top: 80px;
+        right: 4%;
+        width: 92%;
+        background: #121212;
+        flex-direction: column;
+        padding: 20px;
+        border-radius: 16px;
+        display: none;
+        box-shadow: var(--shadow);
+      }
+
+      .nav-links.show {
+        display: flex;
+      }
+
+      .values-grid,
+      .mission-grid,
+      .trainer-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container navbar">
+      <a href="index.html" class="logo">Elite Martial Arts</a>
+
+      <button class="menu-toggle" id="menuToggle">☰</button>
+
+      <nav>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html" class="active">About</a></li>
+          <li><a href="membership.html">Membership</a></li>
+          <li><a href="timetable.html">Time Table</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container page-hero-content">
+        <span class="eyebrow">About Our Academy</span>
+        <h1>Built on Respect, Discipline, and Excellence</h1>
+        <p>
+          Elite Martial Arts is more than just a training centre. It is a place where students build
+          confidence, improve fitness, develop self-defence skills, and grow through structured martial arts education.
+        </p>
+      </div>
+    </section>
+
+    <section class="story">
+      <div class="container story-grid">
+        <div class="story-text">
+          <h2 class="section-title">Our Story</h2>
+          <p>
+            Elite Martial Arts was created to provide high-quality martial arts training in a professional,
+            welcoming, and motivating environment. The academy supports students of all ages and experience levels,
+            from complete beginners to advanced practitioners.
+          </p>
+          <p>
+            We believe martial arts training should develop both the body and the mind. For this reason, our lessons focus not only
+            on physical skills such as striking, grappling, movement, and coordination, but also on mental strength,
+            self-control, respect, and discipline.
+          </p>
+          <p>
+            Our goal is to help every student progress at their own pace while feeling supported, challenged, and inspired.
+            Whether the aim is self-defence, competition, fitness, or personal confidence, our academy provides the right environment to grow.
+          </p>
+        </div>
+        <div class="story-image">
+          <img src="images/about-story.jpg" alt="Students training together in martial arts academy" />
+        </div>
+      </div>
+    </section>
+
+    <section class="mission">
+      <div class="container">
+        <h2 class="section-title">Mission and Vision</h2>
+        <p class="section-text">
+          Our About page explains the background of the academy and gives visitors a clear understanding of its purpose, values, and training culture.
+        </p>
+
+        <div class="mission-grid">
+          <div class="mission-card">
+            <h3>Our Mission</h3>
+            <p>
+              To provide safe, structured, and high-quality martial arts training that helps students improve confidence, fitness, discipline, and practical self-defence skills.
+            </p>
+          </div>
+          <div class="mission-card">
+            <h3>Our Vision</h3>
+            <p>
+              To become a trusted martial arts academy known for excellence in coaching, positive community values, and strong student development.
+            </p>
+          </div>
+          <div class="mission-card">
+            <h3>Our Promise</h3>
+            <p>
+              To create a respectful and inclusive environment where every student is encouraged to learn, improve, and reach their full potential.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="trainers">
+      <div class="container">
+        <h2 class="section-title">Meet Our Trainers</h2>
+        <p class="section-text">
+          Professional instructors play an important role in building trust and helping website visitors understand the quality of the academy.
+        </p>
+
+        <div class="trainer-grid">
+          <article class="trainer-card">
+            <img src="images/trainer-1.jpg" alt="Head martial arts instructor" />
+            <div class="trainer-content">
+              <h3>Michael Carter</h3>
+              <span class="trainer-role">Head Instructor</span>
+              <p>
+                Specialises in Judo and self-defence training, with extensive experience in coaching students of different ages and skill levels.
+              </p>
+            </div>
+          </article>
+
+          <article class="trainer-card">
+            <img src="images/trainer-2.jpg" alt="Jiu-Jitsu coach" />
+            <div class="trainer-content">
+              <h3>Sophia Reynolds</h3>
+              <span class="trainer-role">Jiu-Jitsu Coach</span>
+              <p>
+                Focuses on technique, ground control, discipline, and building confidence in both beginners and advanced students.
+              </p>
+            </div>
+          </article>
+
+          <article class="trainer-card">
+            <img src="images/trainer-3.jpg" alt="Muay Thai coach" />
+            <div class="trainer-content">
+              <h3>Daniel Brooks</h3>
+              <span class="trainer-role">Muay Thai Coach</span>
+              <p>
+                Leads energetic classes that build endurance, power, striking precision, and practical combat awareness.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="values">
+      <div class="container">
+        <h2 class="section-title">Our Core Values</h2>
+        <p class="section-text">
+          These values shape the way we teach, train, and support every student who joins our academy.
+        </p>
+
+        <div class="values-grid">
+          <div class="value-card">
+            <h3>Respect</h3>
+            <p>We promote respect for instructors, training partners, and the learning process at every level.</p>
+          </div>
+          <div class="value-card">
+            <h3>Discipline</h3>
+            <p>Students learn consistency, patience, and self-control through structured and focused training sessions.</p>
+          </div>
+          <div class="value-card">
+            <h3>Confidence</h3>
+            <p>Our classes help students feel stronger mentally and physically in everyday life.</p>
+          </div>
+          <div class="value-card">
+            <h3>Community</h3>
+            <p>We create a positive atmosphere where students feel supported, motivated, and included.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="facility">
+      <div class="container facility-grid">
+        <div class="facility-image">
+          <img src="images/training-facility.jpg" alt="Martial arts training facility interior" />
+        </div>
+        <div class="facility-text">
+          <h2 class="section-title">Our Training Facility</h2>
+          <p>
+            Our academy provides a clean, organised, and professional training space designed to support safe and effective learning.
+            The facility is suitable for beginners, children, teenagers, and adults.
+          </p>
+          <p>
+            We aim to provide an environment that is motivating, secure, and comfortable for all members.
+          </p>
+          <ul>
+            <li>Dedicated mat space for grappling and throws</li>
+            <li>Striking area for pad work and technical drills</li>
+            <li>Safe and supervised class structure</li>
+            <li>Friendly and supportive learning envi
